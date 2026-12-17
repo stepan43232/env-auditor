@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Аудитор .env-конфигов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Аудитор .env-конфигов и генератор .env.example</h1>
+
+    <section class="card">
+      <label class="field-label" for="env-input">Содержимое .env-файла</label>
+      <textarea id="env-input" rows="19" spellcheck="false" placeholder="КЛЮЧ=ЗНАЧЕНИЕ"></textarea>
+      <div class="actions">
+        <button type="button" id="btn-sample">Вставить тестовый .env</button>
+        <button type="button" id="btn-check" class="primary">Проверить конфиг</button>
+        <button type="button" id="btn-generate" class="primary">Сформировать .env.example</button>
+      </div>
+    </section>
+
+    <section class="card" id="report" hidden>
+      <h2>Результаты проверки</h2>
+
+      <dl class="stats">
+        <div class="stat"><dt>Строк с настройками</dt><dd id="stat-total">0</dd></div>
+        <div class="stat ok"><dt>Валидных</dt><dd id="stat-valid">0</dd></div>
+        <div class="stat bad"><dt>С ошибками</dt><dd id="stat-errors">0</dd></div>
+        <div class="stat warn"><dt>Синтаксических ошибок</dt><dd id="stat-syntax">0</dd></div>
+      </dl>
+
+      <div class="filter" role="radiogroup" aria-label="Фильтр строк">
+        <span>Показать:</span>
+        <label><input type="radio" name="filter" value="all" checked> Все</label>
+        <label><input type="radio" name="filter" value="errors"> Только ошибки</label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>№ строки</th>
+              <th>Ключ</th>
+              <th>Значение</th>
+              <th>Статус / Описание ошибки</th>
+            </tr>
+          </thead>
+          <tbody id="report-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="example" hidden>
+      <h2>Шаблон .env.example</h2>
+      <pre id="example-output"></pre>
+      <div class="actions">
+        <button type="button" id="btn-copy">Копировать</button>
+        <button type="button" id="btn-download">Скачать .env.example</button>
+        <span id="copy-status" role="status"></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
